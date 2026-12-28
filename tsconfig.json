@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target":           "ES2022",
+    "module":           "commonjs",
+    "lib":              ["ES2022", "DOM", "DOM.Iterable"],
+    "types":            ["node"],
+    "strict":           true,
+    "esModuleInterop":  true,
+    "skipLibCheck":     true,
+    "baseUrl":          ".",
+    "paths": {
+      "@flows/*":      ["flows/*"],
+      "@pages/*":      ["pages/*"],
+      "@components/*": ["components/*"],
+      "@services/*":   ["services/*"],
+      "@data/*":       ["data/*"],
+      "@core/*":       ["core/*"],
+      "@utils/*":      ["utils/*"]
+    },
+    "outDir":           "./dist",
+    "rootDir":          "."
+  },
+  "include": ["**/*.ts"],
+  "exclude": ["node_modules", "dist", "playwright-report", "allure-results"]
+}
