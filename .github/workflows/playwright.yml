@@ -1,0 +1,42 @@
+name : Hitech Smoke Test
+
+on :
+  push :
+    branches: [ main ]
+
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  playwright-test :
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version : 22
+          cache : npm
+
+      - name: Install Dependency
+        run: npm ci
+
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps
+
+      - name: Run Playwright Test
+        run: npx playwright test
+
+      - name: Upload Playwright Report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name : playwright-report
+          path : playwright-report
+          retenstion-days : 30
+            
+        
+  
